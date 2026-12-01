@@ -8,13 +8,13 @@
 
 ## 프로젝트 개요
 
-| 항목 | 내용 |
-| --- | --- |
-| 형태 | 개인 프로젝트 |
-| 개발 기간 | 2026.08 ~ 2026.11 |
-| 주요 기술 | Next.js · React · TypeScript · PostgreSQL |
-| 외부 데이터 | 한국관광공사 TourAPI |
-| 검증 | Vitest · Playwright · GitHub Actions |
+| 항목        | 내용                                      |
+| ----------- | ----------------------------------------- |
+| 형태        | 개인 프로젝트                             |
+| 개발 기간   | 2026.08 ~ 2026.11                         |
+| 주요 기술   | Next.js · React · TypeScript · PostgreSQL |
+| 외부 데이터 | 한국관광공사 TourAPI                      |
+| 검증        | Vitest · Playwright · GitHub Actions      |
 
 ## 주요 기능 및 화면
 
@@ -56,8 +56,8 @@
 
 | 구분        | 기술                                                                           |
 | ----------- | ------------------------------------------------------------------------------ |
-| 화면        | Next.js 16.4.2 App Router, React 19.2.8, TypeScript 5 (strict), Tailwind CSS 4 |
-| 서버·저장 | Next.js Route Handlers (Node.js 런타임), Better Auth, PostgreSQL, Drizzle ORM |
+| 화면        | Next.js 16.4.5 App Router, React 19.2.8, TypeScript 5 (strict), Tailwind CSS 4 |
+| 서버·저장   | Next.js Route Handlers (Node.js 런타임), Better Auth, PostgreSQL, Drizzle ORM  |
 | 데이터·지도 | 한국관광공사 TourAPI, Zod 4, Leaflet, OpenStreetMap                            |
 | 검증        | Vitest, React Testing Library, Playwright, axe-core, GitHub Actions            |
 
@@ -66,8 +66,8 @@
 - 서버 렌더링 화면과 검색·필터·저장처럼 상호작용이 필요한 클라이언트 화면을 나눴습니다.
 - TourAPI 응답을 검증·정규화해 외부 응답 형식과 화면에서 쓰는 데이터를 분리했습니다.
 - 검색 조건을 URL로 관리하고 TourAPI 정렬 조건에 연결해 직접 접근과 새로고침에서도 조건을 복원합니다.
+- 브라우저 뒤로·앞으로 이동에서도 URL의 검색어와 입력 값을 동기화합니다.
 - 인증·호출 제한·서버 오류를 구분하고 데이터 성격에 맞춰 캐시와 재검증 정책을 적용합니다.
-
 - Next.js 서버 API에서 세션으로 목록 소유권을 확인합니다. PostgreSQL 제약으로 장소 중복 저장을 막고, 저장 요청이 겹칠 때 잠금과 버전 검사로 충돌을 처리합니다.
 
 ## 실행 방법
@@ -104,9 +104,13 @@ npm run dev
 
 동일한 production fixture에서 eager preload와 현재 지연 로딩을 각각 5회 비교했습니다. 카드 보기의 4초 내 JS 전송 중앙값은 233,465 bytes에서 187,864 bytes로 줄었고, 지도 45,535-byte 청크 요청은 5/5회에서 0/5회로 바뀌었습니다. 이 실험에서 LCP 개선은 확인되지 않았습니다. [측정 환경·원본 결과·한계](docs/map-lazy-loading-validation.md)
 
+현재 production fixture Lighthouse 기준선과 검색어 back/forward 회귀 수정은 [기술·성능 감사](docs/tripfinder-performance-improvement-2026-12.md)에 정리했습니다. 측정은 로컬 fixture 결과이며, 이번 검색어 수정의 성능 개선 수치는 확인하지 않았습니다.
+
 ## 관련 문서
 
 - [모바일·접근성 감사](docs/mobile-accessibility-audit-2026.md)
 - [Explore Lighthouse 과거 실험 기록](docs/explore-performance-audit-2026.md)
 - [지도 지연 로딩 반복 측정](docs/map-lazy-loading-validation.md)
 - [TF08 로컬 이미지 fixture 측정 방법](docs/tf08-local-image-performance-fixture.md)
+- [TripFinder 성능·기술 감사](docs/tripfinder-performance-improvement-2026-12.md)
+- [채용·포트폴리오 근거 및 면접 준비](docs/tripfinder-career-evidence.md)
