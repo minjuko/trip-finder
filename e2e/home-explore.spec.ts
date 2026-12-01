@@ -53,6 +53,30 @@ test.describe("Home → Explore", () => {
     expect(await detailLinks.count()).toBeGreaterThan(0);
   });
 
+  test("검색어 입력이 뒤로 가기와 앞으로 가기에서 URL 상태를 따른다", async ({
+    page,
+  }) => {
+    await page.goto("/explore?keyword=해수욕장");
+
+    const search = page.getByRole("searchbox", { name: "여행지 검색" });
+    await expect(search).toHaveValue("해수욕장");
+
+    await search.fill("경복궁");
+    await search.press("Enter");
+    await expect(page).toHaveURL(/keyword=%EA%B2%BD%EB%B3%B5%EA%B6%81/);
+    await expect(search).toHaveValue("경복궁");
+
+    await page.goBack();
+    await expect(page).toHaveURL(
+      /keyword=%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5/,
+    );
+    await expect(search).toHaveValue("해수욕장");
+
+    await page.goForward();
+    await expect(page).toHaveURL(/keyword=%EA%B2%BD%EB%B3%B5%EA%B6%81/);
+    await expect(search).toHaveValue("경복궁");
+  });
+
   test("지역 진입점이 Explore 필터 상태로 연결된다", async ({ page }) => {
     await page.goto("/");
 

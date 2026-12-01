@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test";
 
 const origin = process.env.TF09_BASE_URL ?? "http://127.0.0.1:3000";
 const variant = process.env.TF09_VARIANT ?? "unspecified";
+const sourceSha = process.env.TF09_GIT_SHA ?? null;
 
 test("map loading performance: five cold browser runs per view", async ({
   browser,
@@ -202,6 +203,7 @@ test("map loading performance: five cold browser runs per view", async ({
       {
         generatedAt: new Date().toISOString(),
         variant,
+        sourceSha,
         browser: browser.version(),
         viewport: { width: 412, height: 823, deviceScaleFactor: 1.75 },
         conditions: {

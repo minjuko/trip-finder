@@ -8,6 +8,15 @@ interface ExploreSearchProps {
 }
 
 export const ExploreSearch = ({ initialKeyword }: ExploreSearchProps) => {
+  return (
+    <ExploreSearchInput
+      key={initialKeyword ?? ""}
+      initialKeyword={initialKeyword}
+    />
+  );
+};
+
+const ExploreSearchInput = ({ initialKeyword }: ExploreSearchProps) => {
   const router = useRouter();
   const [keyword, setKeyword] = useState(initialKeyword ?? "");
 
