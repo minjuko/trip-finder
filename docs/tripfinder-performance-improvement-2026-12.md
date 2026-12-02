@@ -4,7 +4,7 @@
 
 - 작업 브랜치: `perf/tripfinder-portfolio-2026-12`
 - 기준 저장소: `origin/main` `ab4f6f5bffc5db2fe22ae5cad9ce76e5eab1e585`
-- 코드 수정 커밋: `425c50af`
+- 측정 대상 전체 SHA: `425c50a389f56731963a9600198a6e42011a630a`
 - 기준 Next.js/React: `16.4.5` / `19.2.8`
 - 범위: 기존 성과의 근거 감사, 과거 코드 빌드 확인, 현재 production fixture 기준선, Explore 검색어 URL 동기화 결함 수정과 회귀 검증
 - 운영 배포, main 병합, 실제 TourAPI 키, 운영 DB, Notion 수정은 수행하지 않았다.
@@ -36,7 +36,8 @@
 - `3a8c7ca14941f2d95afe4ba8ee8a04397594fcdb`는 Git object에서 확인됐고 원격 `main` 이력에서 도달 가능하다. 기존 문서의 참조 오류가 아니다.
 - `3844409a701fc903159cf4acb75477e307be9dda`와 `3a8c7ca`는 각각 부모가 다른 별도 commit이지만, `git patch-id --stable` 결과가 같고 Explore 페이지, 폰트 URL, 지도 loader의 성능 변경 patch가 동일하다. 전체 tree는 README와 이미지 파일 차이 때문에 동일하지 않다.
 - `3844409`를 `%TEMP%`의 독립 worktree에 체크아웃하고 별도 `npm ci` 후 Node `22.20.0`, npm `10.9.3` 환경에서 Next.js `16.3.5` production build를 성공시켰다. 테스트 API 키는 사용하지 않았다.
-- 초기 기능 후보 `deaba219` 등은 SHA·부모·Next.js `16.3.5`를 확인했지만 빌드 및 측정하지 않았다. 해당 코드에는 현재 TourAPI fixture 경로가 없어서 외부 API 없이 같은 시나리오를 재현하려면 과거 코드를 수정해야 한다. 따라서 과거 성능 비교는 보류했고 인위적으로 비효율 코드를 만들지 않았다.
+- 이미지 우선순위 후보 `f7f942602d0cc6f65a0325f523e9ebd2ee42cc8c`의 부모는 `144694c6d3544d17194ebe04818bbe483271f405`다. diff에는 `fetchPriority="high"` 및 응답 이미지 레이아웃용 메타데이터가 추가돼 있다. 해당 과거 tree에는 현재 사용 중인 `performance/tf08` 및 TourAPI fixture가 없어 공통 데이터로 양쪽을 측정하지 못했다. 별도 과거 worktree·독립 의존성·동등 fixture 연결을 완성하지 못했으므로 역사적 전후 수치는 이번 작업에서 확보하지 못했고 개선 효과를 주장하지 않는다.
+- `7eb816c4df1c`의 diff도 사전·사후를 확인했으나, 우선순위가 더 높은 후보(f7f9426)조차 공통 fixture 기반 비교를 성립시키지 못해 해당 후보의 측정은 보류했다. 지도 후보 `3844409`/`3a8c7ca`는 기존에 기록된 지연 로딩 결과가 있으므로 반복하지 않았다.
 
 ## 현재 production fixture 기준선
 
@@ -55,6 +56,10 @@ Lighthouse `13.5.0`, Headless Chrome `158.0.0.0`, Next.js `16.4.5` production bu
 
 점수만 보면 홈이 가장 높지만, Explore와 상세의 LCP 중앙값은 약 3.2초다. 이번 결과는 fixture, 차단된 외부 폰트, 합성 이미지와 이 로컬 host의 lab 결과이므로 운영 성능이나 실제 사용자 Core Web Vitals로 해석하지 않는다. LCP는 큰 콘텐츠가 화면에 그려지는 시점이고 CLS는 예기치 않은 레이아웃 이동, TBT는 Lighthouse lab 구간에서 긴 작업이 입력 응답을 막은 시간이다. 정의와 기준은 [LCP](https://web.dev/articles/lcp), [CLS](https://web.dev/articles/cls), [TBT](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time) 공식 문서를 참고했다.
 
+LCP discovery 진단에서 Explore의 후보는 첫 카드 `IMG`, 상세의 후보는 대표 `IMG`였다. 두 요소 모두 HTML에서 발견되고 eager로 로드되며 높은 우선순위로 요청돼, 추가 우선순위 변경 근거는 없었다. Explore-1 원본에서 가장 큰 스크립트 청크는 71,741B 중 미사용 추정 27,731B, 다른 청크는 30,281B 중 24,749B였고 script evaluation은 약 651ms였다. 이는 Lighthouse 추정치라서 전량 제거 가능 용량이나 사용자 체감 개선으로 환산할 수 없다. 해당 청크의 의존성과 프로파일러 commit 수를 연결하는 추가 분석 및 profiling build 측정은 이번 작업에서 완료하지 못했다.
+
+필터 metadata와 검색 결과 요청은 현재 동시에 시작되지만 페이지는 `Promise.allSettled` 전체가 끝날 때까지 기다린다. fixture metadata에 750ms 지연을 설정한 첫 시도에서 6회 first-byte가 92–158ms로 나와 설정된 지연과 맞지 않았다. 실행 프로세스의 fixture 활성화와 환경 변수 전달을 독립 확인하지 못해 이 표본은 폐기했다. 통제된 지연 실험과 스트리밍 대안은 검증되지 않았으며, 실제 응답 지연이 결과 표시를 막는 정도도 미확인이다. 근거가 불충분해 렌더 경계는 변경하지 않았다.
+
 ### 지도 JS와 Network 기준선
 
 Lighthouse와 별도로 기존 TF09 테스트를 사용해 동일 production fixture의 grid/map을 각각 5회 실행했다. 브라우저 cache는 회차마다 비활성화했고 외부 요청을 차단했다. 이 측정은 지도 전용 chunk의 실제 요청과 브라우저 Resource Timing 전송량을 수집한다.
@@ -64,7 +69,7 @@ Lighthouse와 별도로 기존 TF09 테스트를 사용해 동일 production fix
 | grid | 796ms (776–1,864) | 1,404ms (1,388–1,864) |    `IMG` |          113,453B |                     194,096B |                 0/5 |
 | map  |   752ms (708–780) | 1,300ms (1,236–1,344) |      `P` |          113,453B |                     239,647B | 5/5, 중앙값 45,551B |
 
-map 보기의 첫 마커와 키보드 팝업 상호작용 중앙값은 각각 `2,855ms`, `3,071ms`였다. 이는 정해진 Playwright 시나리오의 로컬 구간 시간이며 INP가 아니다. 원본 JSON은 [`tfp-2026-12-main-after.json`](../performance/results/tfp-2026-12-main-after.json)에 있고 source SHA는 `425c50af`다.
+map 보기의 첫 마커와 키보드 팝업 상호작용 중앙값은 각각 `2,855ms`, `3,071ms`였다. 이는 정해진 Playwright 시나리오의 로컬 구간 시간이며 INP가 아니다. 원본 JSON은 [`tfp-2026-12-main-after.json`](../performance/results/tfp-2026-12-main-after.json)에 있고 source SHA는 `425c50a389f56731963a9600198a6e42011a630a`다.
 
 이번 결과는 현재 앱의 새 기준선이다. 기존 eager preload 수치와는 측정일, source SHA, 빌드 및 브라우저 실행 조건이 다르므로 두 수치의 차이를 이번 작업의 개선으로 계산하지 않았다. 개선 전후 Lighthouse 측정도 없으므로 새 코드 변경의 성능 효과는 **미확인**으로 남긴다.
 
@@ -107,9 +112,12 @@ map 보기의 첫 마커와 키보드 팝업 상호작용 중앙값은 각각 `2
 | TF09 production measurement | grid/map 각각 5회, test 1개 통과; raw JSON 저장                                                                                                                      |
 | Lighthouse                  | 4개 경로 각각 5회, JSON 20개 생성                                                                                                                                    |
 | `npm run format:check`      | 로컬 Windows 실행에서 기존 변경 파일 외 47개 파일이 포맷 불일치로 보고됨. 새 변경 파일은 별도 Prettier check 통과. 최신 원격 main CI #448901의 format check는 성공   |
+| `npm run format:check -- --end-of-line auto` | 통과. 기본 검사 47개 불일치는 Windows CRLF와 Prettier 기본 LF 비교에서 재현됐고, 자동 줄바꿈 판정 후 모든 파일이 통과 |
+| 보안 감사 및 최소 수정 | Zod `4.6.5`의 High 취약점(GHSA-mrhx-c7xc-m3w5, oversized constrained collections 메모리 고갈)은 `4.6.6` 이상에서 해결. `zod`만 `^4.6.6`으로 올림. 이후 `npm audit --omit=dev` 7건(6 moderate, 1 high), 전체 audit 17건(14 moderate, 2 high, 1 critical). `--omit=dev` 결과에도 `vitest → vite`의 High가 포함되는 것을 확인했으며, `npm ls vite`에서 개발 테스트 도구 경로임을 확인했다. 전체 audit의 남은 High는 `vite`와 `undici`, Critical은 `cross-spawn`이며 무분별한 자동 수정은 하지 않음 |
+| Lint / typecheck / 단위 테스트 | `npm run lint`, `npm run typecheck`, `npm test -- --run` 통과. 47개 파일, 227개 테스트 통과 |
 | PostgreSQL 로컬 통합        | 실행하지 않음. 로컬 `DATABASE_URL` 미설정. 통합 스크립트는 localhost의 전용 `tripfinder_test`만 허용하며, main CI #448901의 PostgreSQL 및 브라우저–API–DB job은 성공 |
 
-`git diff --check` 및 새 변경 파일 네 개의 Prettier check는 통과했다. 현재 Lighthouse와 TF09 결과는 실제 API/CDN/운영 DB를 사용하지 않는다.
+`git diff --check` 및 `--end-of-line auto` 포맷 검사는 통과했다. 현재 Lighthouse와 TF09 결과는 실제 API/CDN/운영 DB를 사용하지 않는다.
 
 ## 재현 방법
 
@@ -122,7 +130,7 @@ $env:TOUR_API_SERVICE_KEY='fixture-only-not-a-real-key'
 $env:NEXT_TELEMETRY_DISABLED='1'
 npm.cmd run build
 
-$env:TF09_GIT_SHA='425c50af'
+$env:TF09_GIT_SHA='425c50a389f56731963a9600198a6e42011a630a'
 $env:TF09_VARIANT='main-search-input-sync'
 $env:TF09_OUTPUT='performance/results/tfp-2026-12-main-after.json'
 npm.cmd run test:e2e -- --config=playwright.tf09.config.ts
