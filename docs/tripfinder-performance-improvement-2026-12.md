@@ -113,7 +113,7 @@ map 보기의 첫 마커와 키보드 팝업 상호작용 중앙값은 각각 `2
 | Lighthouse                  | 4개 경로 각각 5회, JSON 20개 생성                                                                                                                                    |
 | `npm run format:check`      | 로컬 Windows 실행에서 기존 변경 파일 외 47개 파일이 포맷 불일치로 보고됨. 새 변경 파일은 별도 Prettier check 통과. 최신 원격 main CI #448901의 format check는 성공   |
 | `npm run format:check -- --end-of-line auto` | 통과. 기본 검사 47개 불일치는 Windows CRLF와 Prettier 기본 LF 비교에서 재현됐고, 자동 줄바꿈 판정 후 모든 파일이 통과 |
-| 보안 감사 및 최소 수정 | Zod `4.6.5`의 High 취약점(GHSA-mrhx-c7xc-m3w5, oversized constrained collections 메모리 고갈)은 `4.6.6` 이상에서 해결. `zod`만 `^4.6.6`으로 올림. 이후 `npm audit --omit=dev` 7건(6 moderate, 1 high), 전체 audit 17건(14 moderate, 2 high, 1 critical). `--omit=dev` 결과에도 `vitest → vite`의 High가 포함되는 것을 확인했으며, `npm ls vite`에서 개발 테스트 도구 경로임을 확인했다. 전체 audit의 남은 High는 `vite`와 `undici`, Critical은 `cross-spawn`이며 무분별한 자동 수정은 하지 않음 |
+| 보안 감사 및 최소 수정 | Zod `4.6.5→4.6.6`으로 Zod High(GHSA-mrhx-c7xc-m3w5)를 제거. 초기 `npm audit --omit=dev`에 나타난 Vite High는 `better-auth` optional peer → Vitest → `@vitest/mocker` → Vite 경로였으므로 Vite를 peer 범위 안의 `8.3.3`으로 올렸다. 이후 `npm audit --omit=dev`는 Moderate 6, High/Critical 0. 실제 `npm ci --omit=dev` 트리에도 `better-auth` optional peer로 Vitest, Vite, Drizzle Kit이 설치되고 Moderate 이슈가 남는다. 취약한 `@esbuild-kit`는 Drizzle Kit 경로에 있다. 전체 audit은 16건(14 moderate, 1 high, 1 critical): High `undici`는 `jsdom` 경로, Critical `cross-spawn`은 ESLint 경로이며 둘은 omit-dev 설치에서 확인되지 않았다. 남은 항목은 도구 및 migration 경로를 포함하므로 “dev 전용이라 영향 없음”으로 처리하지 않고 후속 의존성 검토 대상으로 기록한다. |
 | Lint / typecheck / 단위 테스트 | `npm run lint`, `npm run typecheck`, `npm test -- --run` 통과. 47개 파일, 227개 테스트 통과 |
 | PostgreSQL 로컬 통합        | 실행하지 않음. 로컬 `DATABASE_URL` 미설정. 통합 스크립트는 localhost의 전용 `tripfinder_test`만 허용하며, main CI #448901의 PostgreSQL 및 브라우저–API–DB job은 성공 |
 
@@ -137,6 +137,16 @@ npm.cmd run test:e2e -- --config=playwright.tf09.config.ts
 ```
 
 Lighthouse는 버전 `13.5.0`을 고정하고 `performance/results/lighthouse-2026-12/metadata.json`에 기록된 viewport·throttling·외부 요청 차단 조건을 사용했다. 각 보고서는 개별 JSON으로 저장했다.
+
+## 후속 기술 학습 과제
+
+이번 집중 개선은 아래 항목의 완료를 주장하지 않는다.
+
+- **과거 코드 공통 fixture 성능 비교:** `f7f9426` 전후의 측정 가치와 diff는 확인했지만, 양쪽 코드에서 같은 TourAPI·이미지 fixture를 공급하는 격리 harness를 완성하지 못했다. 수치를 만들지 않고 보류했다.
+- **React Profiler 렌더 분석:** 검색·필터 조작의 React commit 횟수와 duration을 수집하지 않았다. 다음 학습 작업에서 profiling build와 동일 상호작용 시나리오를 구성한다.
+- **Next.js 모듈 단위 번들 분석:** Lighthouse의 chunk 미사용 코드 추정만 확인했다. Turbopack analyzer로 route별 import chain을 저장·분석하지 않았다.
+- **필터 metadata 지연 및 Suspense 검토:** 첫 지연 주입 시도는 750ms 설정과 first-byte 결과가 일치하지 않아 폐기했다. fixture 환경을 검증한 지연 실험 후 검색 결과의 blocking 여부를 확인하고 대안을 평가한다.
+- **Lighthouse 반복 측정 자동화:** 기존 20개 원본은 보존했지만 신규 경로·시나리오의 반복 측정 자동화는 구성하지 않았다.
 
 ## 포트폴리오 활용 범위
 

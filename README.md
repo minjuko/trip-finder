@@ -52,6 +52,8 @@
 - 브라우저 북마크: localStorage 기반 관심 장소 저장·삭제
 - 계정별 여행 목록: 목록 생성·수정·삭제, 장소 저장·삭제
 
+공개 데모에서는 계정별 여행 목록과 Google 로그인이 비활성화되어 있습니다. 이 기능은 로컬 설정과 CI의 PostgreSQL 통합 검증 범위로 구분합니다.
+
 ## 기술 스택
 
 | 구분        | 기술                                                                           |
@@ -67,8 +69,9 @@
 - TourAPI 응답을 검증·정규화해 외부 응답 형식과 화면에서 쓰는 데이터를 분리했습니다.
 - 검색 조건을 URL로 관리하고 TourAPI 정렬 조건에 연결해 직접 접근과 새로고침에서도 조건을 복원합니다.
 - 브라우저 뒤로·앞으로 이동에서도 URL의 검색어와 입력 값을 동기화합니다.
-- 인증·호출 제한·서버 오류를 구분하고 데이터 성격에 맞춰 캐시와 재검증 정책을 적용합니다.
-- Next.js 서버 API에서 세션으로 목록 소유권을 확인합니다. PostgreSQL 제약으로 장소 중복 저장을 막고, 저장 요청이 겹칠 때 잠금과 버전 검사로 충돌을 처리합니다.
+- TourAPI 응답을 Zod schema로 검증하고 정규화합니다. 인증·호출 제한·서버 오류를 구분하며, 데이터 성격에 따라 캐시와 재검증 정책을 적용합니다.
+- 지도를 동적 import해 지도 보기에서만 Leaflet을 로드합니다. 같은 로컬 production fixture 통제 실험에서 카드 보기의 페이지 load 후 4초 내 JS 전송량 중앙값이 `233,465B → 187,864B`로 19.5% 감소했고, 지도 chunk 요청은 `5/5 → 0/5`였습니다. 이 실험은 LCP 개선을 확인하지 않았습니다.
+- 계정별 여행 목록 API에서 세션과 소유권을 확인합니다. PostgreSQL 제약으로 장소 중복 저장을 막고, 동시 수정은 잠금과 버전 검사로 검증합니다.
 
 ## 실행 방법
 
@@ -96,15 +99,15 @@ npm run dev
 
 ## 테스트 및 검증
 
-- **기본 검증:** Vitest, Playwright Chromium, 포맷·린트·타입 검사, 프로덕션 빌드. 여행지 탐색 E2E는 TourAPI 테스트 데이터를 사용합니다.
+- **기본 검증:** Vitest 227개 단위 테스트와 Playwright Chromium E2E 22개 통과, 포맷·린트·타입 검사, 프로덕션 빌드. 여행지 탐색 E2E는 TourAPI fixture를 사용합니다.
 - **PostgreSQL 통합 검증:** 다른 계정의 목록 접근 제한, 동시 요청, 중복 저장 방지, 실패 시 롤백. [목록 테스트](scripts/verify-travel-lists-postgres.ts) · [목록 항목 테스트](scripts/verify-travel-list-items-postgres.ts)
 - **브라우저–API–DB 통합 검증:** 목록 생성, 장소 저장·삭제 흐름. [GitHub Actions 실행 결과](https://github.com/minjuko/trip-finder/actions/runs/44774026984)
 
-로컬 Lighthouse 실험에서 LCP와 전송량이 감소했지만 TBT는 악화됐습니다. 측정 조건과 한계는 [성능 분석 문서](docs/explore-performance-audit-2026.md)에 기록했습니다.
+2026년 10월 Lighthouse 실험은 비교 조건이 충분히 통제되지 않았고 TBT도 악화되어 대표 성과로 사용하지 않습니다. 당시 기록과 제한 사항은 [과거 성능 분석 문서](docs/explore-performance-audit-2026.md)에 남겨 두었습니다.
 
 동일한 production fixture에서 eager preload와 현재 지연 로딩을 각각 5회 비교했습니다. 카드 보기의 4초 내 JS 전송 중앙값은 233,465 bytes에서 187,864 bytes로 줄었고, 지도 45,535-byte 청크 요청은 5/5회에서 0/5회로 바뀌었습니다. 이 실험에서 LCP 개선은 확인되지 않았습니다. [측정 환경·원본 결과·한계](docs/map-lazy-loading-validation.md)
 
-현재 production fixture Lighthouse 기준선과 검색어 back/forward 회귀 수정은 [기술·성능 감사](docs/tripfinder-performance-improvement-2026-12.md)에 정리했습니다. 측정은 로컬 fixture 결과이며, 이번 검색어 수정의 성능 개선 수치는 확인하지 않았습니다.
+2026년 12월 Lighthouse 결과는 로컬 production fixture 기준선이며 개선 전후 수치가 아닙니다. 검색어 back/forward 회귀 수정과 측정 범위는 [기술·성능 감사](docs/tripfinder-performance-improvement-2026-12.md)에 정리했습니다. 이번 수정의 성능 개선 수치는 확인하지 않았습니다.
 
 ## 관련 문서
 

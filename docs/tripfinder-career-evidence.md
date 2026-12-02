@@ -199,7 +199,7 @@ AI는 기존 코드·Git 이력·측정 자료 분석, 수정 대안 검토, 회
 | 카드 보기에서 지도 chunk 요청 5/5→0/5 | FE 성능·코드 분할 | map-lazy raw JSON 2개, TF09 코드, 기술 문서   | local production fixture, 각 5회, 외부 HTTPS 차단 | A: 해당 실험에 한정          | 가능. “실서비스”나 “LCP 개선”과 함께 쓰지 않음      |
 | 4초 내 JS 233,465B→187,864B           | FE 네트워크 비용  | 같은 raw JSON 및 중앙값 분석                  | eager preload 통제 대 lazy, 412×823, 4× CPU       | A: 해당 실험에 한정          | 가능. 비교군이 실제 과거 코드가 아님을 밝힘         |
 | 2026-12 Lighthouse 현재 기준선        | FE 측정·분석      | JSON 20개와 `metadata.json`                   | 로컬 fixture, 경로별 5회                          | A: 실험 실행을 재현하는 근거 | 가능. 성능 개선 수치가 아닌 현재 lab baseline으로만 |
-| Zod High 취약점 최소 패치             | 공급망 보안       | package manifest/lock, npm audit 결과       | Zod `4.6.5→4.6.6`, High 1건 제거                  | A: 의존성 감사 결과           | 가능. 전체 audit 17건, `--omit=dev` 7건 잔존      |
+| 취약 의존성 최소 패치                 | 공급망 보안       | package manifest/lock, npm audit 결과       | Zod `4.6.5→4.6.6`, Vite `8.3.0→8.3.3`, omit-dev High/Critical 0건 | A: 감사 및 production-only install | 가능. Moderate 6건, 전체에 High/Critical 잔존 |
 | 검색 input URL 동기화 수정            | FE 상태·회귀      | `425c50a389f56731963a9600198a6e42011a630a`, unit/E2E | 실제 브라우저 back/forward, fixture server | A: 기능 결함 재현과 수정 | 가능. 성능 수치로 쓰지 않음 |
 | 계정별 목록 소유권·DB 일관성          | 웹/BE             | API/service/SQL 코드, 테스트, CI #44890122374 | 전용 PostgreSQL test DB와 브라우저–API–DB         | A: 로컬·CI 범위              | 가능. 운영 배포·실사용자 성과로 과장 금지           |
 | 2026-10 Lighthouse `66→69`, LCP 감소  | FE 성능           | 요약 문서만, 원시 JSON 없음                   | 실제 API, 동시 폰트·지도 변경, 3회                | B                            | 공개 성과 수치로 사용 보류. TBT 악화도 함께 표시    |
