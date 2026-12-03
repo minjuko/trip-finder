@@ -52,3 +52,8 @@ work.md
 PROJECT_PLAN.md
 AGENTS.md
 CLAUDE.md
+
+# project-specific internal work materials
+/prompt/
+/.rewrite-commit-messages.mjs
+/.rewrite-commit-messages.ps1

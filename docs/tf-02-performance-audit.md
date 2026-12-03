@@ -123,7 +123,7 @@ TF09의 중앙값은 5개 개별 실행의 중앙값이다. grid와 map 사이�
 
 | 확인 | 결과 |
 | --- | --- |
-| 기준 작업 트리·SHA | 별도 worktree `D:\project\trip-finder-tf-02`, branch `audit/tf-02-performance`, 시작 HEAD `d22f4d17186f611fc89c1f99f3984c4d4ce1943d`; 기존 다른 worktree 보존 |
+| 기준 작업 트리·SHA | 별도 작업 트리, branch `audit/tf-02-performance`, 시작 HEAD `d22f4d17186f611fc89c1f99f3984c4d4ce1943d`; 기존 작업 트리 보존 |
 | 중복 문서 | 시작 시 `docs/tf-02-performance-audit.md` 없음. 기존 관련 문서와 JSON 확인 후 이 문서 하나를 추가 |
 | `npm ci` | 성공, 468 packages installed; npm audit summary 13 vulnerabilities (10 moderate, 3 high) |
 | `npm.cmd run build` | Next.js `16.4.5` production build 성공 |

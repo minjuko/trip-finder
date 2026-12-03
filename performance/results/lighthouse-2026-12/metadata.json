@@ -1,0 +1,45 @@
+{
+  "sourceSha": "425c50a389f56731963a9600198a6e42011a630a",
+  "measurementDate": "2026-12-02",
+  "timezone": "Asia/Seoul",
+  "measurementWindow": "01:04-01:10",
+  "lighthouseVersion": "13.5.0",
+  "chromeUserAgent": "HeadlessChrome/158.0.0.0",
+  "application": {
+    "next": "16.4.5",
+    "react": "19.2.8",
+    "mode": "production build / next start"
+  },
+  "viewport": {
+    "formFactor": "mobile",
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75
+  },
+  "throttling": {
+    "method": "simulate",
+    "rttMs": 150,
+    "requestLatencyMs": 150,
+    "downloadThroughputKbps": 1638.4,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "data": {
+    "tourApi": "local E2E fixture",
+    "image": "local synthetic TF08 fixture",
+    "externalHttpsRequests": "blocked",
+    "database": "not used"
+  },
+  "runs": {
+    "home": 5,
+    "explore": 5,
+    "keyword": 5,
+    "detail": 5
+  },
+  "limitations": [
+    "This is a local lab baseline, not production or real-user Core Web Vitals.",
+    "TourAPI, remote images, external fonts, map tiles, CDN and production caches were not measured.",
+    "The synthetic image and fixture responses do not represent real tourism content or traffic.",
+    "No pre-change performance run was captured for the search input state fix; these numbers are not an improvement claim."
+  ]
+}

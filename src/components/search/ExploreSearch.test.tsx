@@ -25,6 +25,14 @@ describe("ExploreSearch", () => {
     expect(screen.getByRole("searchbox")).toHaveValue("경복궁");
   });
 
+  it("syncs the input when browser navigation changes the URL keyword", () => {
+    const { rerender } = render(<ExploreSearch initialKeyword="해수욕장" />);
+
+    rerender(<ExploreSearch initialKeyword="경복궁" />);
+
+    expect(screen.getByRole("searchbox")).toHaveValue("경복궁");
+  });
+
   it("updates the keyword in the URL", () => {
     render(<ExploreSearch initialKeyword={null} />);
 
