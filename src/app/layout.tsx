@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { Header } from "@/components/layout/Header";
+import { isAuthConfigured } from "@/lib/auth/config";
 
 import "./globals.css";
 
@@ -37,12 +38,15 @@ interface RootLayoutProps {
 }
 
 export default function RootLayout({ children }: RootLayoutProps) {
+  const showTravelLists =
+    process.env.NODE_ENV !== "production" || isAuthConfigured();
+
   return (
     // 변경: 한국어 서비스의 document language 명시
     <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         {/* 변경: 모든 route에서 공유하는 Server Component Header */}
-        <Header />
+        <Header showTravelLists={showTravelLists} />
 
         <div className="flex-1">{children}</div>
       </body>

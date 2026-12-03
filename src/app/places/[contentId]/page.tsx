@@ -13,6 +13,7 @@ import { TourDetailRepeatingInformation } from "@/components/tour/TourDetailRepe
 import { getTourDetail } from "@/lib/tour-api/tour-detail";
 import { Icon } from "@/components/ui/Icon";
 import { CATEGORY_LABELS, REGION_LABELS } from "@/constants/tour-labels";
+import { isAuthConfigured } from "@/lib/auth/config";
 
 interface PlaceDetailPageProps {
   params: Promise<{
@@ -79,6 +80,8 @@ const PlaceDetailPage = async ({ params }: PlaceDetailPageProps) => {
   const address = detail.address
     ? [detail.address.primary, detail.address.detail].filter(Boolean).join(" ")
     : null;
+  const showTravelLists =
+    process.env.NODE_ENV !== "production" || isAuthConfigured();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "TouristAttraction",
@@ -170,7 +173,7 @@ const PlaceDetailPage = async ({ params }: PlaceDetailPageProps) => {
               bookmark interaction만 Client Component로 격리 */}
           <div className="flex flex-wrap gap-3">
             <BookmarkButton content={detail} />
-            <AddToTravelListButton content={detail} />
+            {showTravelLists ? <AddToTravelListButton content={detail} /> : null}
 
             <PlaceShareButton title={detail.title} />
 

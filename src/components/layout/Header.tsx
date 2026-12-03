@@ -26,7 +26,11 @@ const NAV_ITEMS = [
   },
 ] as const;
 
-export const Header = () => {
+interface HeaderProps {
+  showTravelLists: boolean;
+}
+
+export const Header = ({ showTravelLists }: HeaderProps) => {
   const pathname = usePathname();
 
   return (
@@ -47,7 +51,9 @@ export const Header = () => {
 
         <nav aria-label="주요 메뉴">
           <ul className="flex items-center gap-1 sm:gap-2">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.filter(
+              (item) => showTravelLists || item.href !== "/travel-lists",
+            ).map((item) => {
               const isActive =
                 pathname === item.href ||
                 (item.href === "/explore" && pathname.startsWith("/places")) ||
