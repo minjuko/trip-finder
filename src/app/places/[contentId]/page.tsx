@@ -173,7 +173,9 @@ const PlaceDetailPage = async ({ params }: PlaceDetailPageProps) => {
               bookmark interaction만 Client Component로 격리 */}
           <div className="flex flex-wrap gap-3">
             <BookmarkButton content={detail} />
-            {showTravelLists ? <AddToTravelListButton content={detail} /> : null}
+            {showTravelLists ? (
+              <AddToTravelListButton content={detail} />
+            ) : null}
 
             <PlaceShareButton title={detail.title} />
 
