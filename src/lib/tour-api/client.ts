@@ -5,9 +5,26 @@ import { env } from "@/lib/env";
 import type { TourApiCacheOptions } from "./cache";
 import { TourApiError } from "./errors";
 
-const TOUR_API_BASE_URL = "https://apis.data.go.kr/B551011/KorService2";
+const TOUR_API_BASE_URL = (() => {
+  const configuredBaseUrl = process.env.TOUR_API_BASE_URL;
+  if (!configuredBaseUrl) {
+    return "https://apis.data.go.kr/B551011/KorService2";
+  }
+
+  const parsedBaseUrl = new URL(configuredBaseUrl);
+  const isLoopback = ["localhost", "127.0.0.1", "::1"].includes(
+    parsedBaseUrl.hostname,
+  );
+  if (!isLoopback || parsedBaseUrl.protocol !== "http:") {
+    throw new Error("TOUR_API_BASE_URL may only target a local HTTP mock");
+  }
+
+  return `${parsedBaseUrl.origin}${parsedBaseUrl.pathname.replace(/\/$/, "")}`;
+})();
 
 const DEFAULT_TIMEOUT_MS = 10_000;
+
+const inFlightCacheableRequests = new Map<string, Promise<Response>>();
 
 interface TourApiRequestOptions {
   params?: Record<string, string | number>;
@@ -61,14 +78,40 @@ export const requestTourApi = async (
         }
     : {};
 
+  const fetchInit: RequestInit = {
+    ...cacheConfig,
+    signal,
+  };
+
+  const cacheable =
+    options.cacheOptions !== undefined &&
+    !("cache" in options.cacheOptions) &&
+    options.signal === undefined;
+  const inFlightKey = `${url.href}\n${JSON.stringify(cacheConfig)}`;
+
   let response: Response;
 
   try {
-    response = await fetch(url, {
-      // 변경: endpoint wrapper가 선택한 캐시 정책 적용
-      ...cacheConfig,
-      signal,
-    });
+    if (!cacheable) {
+      response = await fetch(url, fetchInit);
+    } else {
+      const pendingRequest = inFlightCacheableRequests.get(inFlightKey);
+
+      if (pendingRequest) {
+        response = (await pendingRequest).clone();
+      } else {
+        const request = fetch(url, fetchInit);
+        inFlightCacheableRequests.set(inFlightKey, request);
+
+        try {
+          response = (await request).clone();
+        } finally {
+          if (inFlightCacheableRequests.get(inFlightKey) === request) {
+            inFlightCacheableRequests.delete(inFlightKey);
+          }
+        }
+      }
+    }
   } catch (error) {
     if (error instanceof DOMException && error.name === "TimeoutError") {
       throw new TourApiError("TIMEOUT", "TourAPI request timed out");

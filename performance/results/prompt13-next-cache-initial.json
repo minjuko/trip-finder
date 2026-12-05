@@ -1,0 +1,315 @@
+﻿{
+  "capturedAt": "2026-12-05T11:12:43.6029504Z",
+  "pageChecks": [
+    {
+      "keyword": "cachealpha",
+      "status": 200,
+      "v1": true,
+      "v2": false
+    },
+    {
+      "keyword": "cachebeta",
+      "status": 200,
+      "v1": true,
+      "v2": false
+    },
+    {
+      "keyword": "concurrent",
+      "status": 200,
+      "v1": true,
+      "v2": false
+    },
+    {
+      "keyword": "fail-once",
+      "status": 200,
+      "v1": true,
+      "v2": false
+    }
+  ],
+  "upstream": {
+    "version": "v1",
+    "counts": {
+      "ldongCode2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026pageNo=1\u0026numOfRows=100": 16,
+      "lclsSystmCode2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026pageNo=1\u0026numOfRows=100": 16,
+      "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=cachealpha\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 1,
+      "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=cachebeta\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 1,
+      "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=concurrent\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 3,
+      "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=fail-once\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 2
+    },
+    "requests": [
+      {
+        "at": "2026-12-05T11:11:45.645Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 1,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:11:45.654Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 1,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:11:45.655Z",
+        "endpoint": "searchKeyword2",
+        "keyword": "cachealpha",
+        "count": 1,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:11:45.798Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 2,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:11:45.799Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 2,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:00.995Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 3,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:00.996Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 3,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:00.996Z",
+        "endpoint": "searchKeyword2",
+        "keyword": "cachebeta",
+        "count": 1,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.224Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 4,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.226Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 4,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.227Z",
+        "endpoint": "searchKeyword2",
+        "keyword": "concurrent",
+        "count": 1,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.248Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 5,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.249Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 5,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.250Z",
+        "endpoint": "searchKeyword2",
+        "keyword": "concurrent",
+        "count": 2,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.250Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 6,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.251Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 6,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.251Z",
+        "endpoint": "searchKeyword2",
+        "keyword": "concurrent",
+        "count": 3,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.369Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 7,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.370Z",
+        "endpoint": "searchKeyword2",
+        "keyword": "fail-once",
+        "count": 1,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.370Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 7,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.428Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 8,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.428Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 8,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:01.429Z",
+        "endpoint": "searchKeyword2",
+        "keyword": "fail-once",
+        "count": 2,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:35.116Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 9,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:35.116Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 9,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:35.198Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 10,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:35.198Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 10,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:35.260Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 11,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:35.261Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 11,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:35.326Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 12,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:35.327Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 12,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:43.296Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 13,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:43.297Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 13,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:43.372Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 14,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:43.373Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 14,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:43.431Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 15,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:43.431Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 15,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:43.489Z",
+        "endpoint": "ldongCode2",
+        "keyword": "(no-keyword)",
+        "count": 16,
+        "version": "v1"
+      },
+      {
+        "at": "2026-12-05T11:12:43.490Z",
+        "endpoint": "lclsSystmCode2",
+        "keyword": "(no-keyword)",
+        "count": 16,
+        "version": "v1"
+      }
+    ]
+  }
+}

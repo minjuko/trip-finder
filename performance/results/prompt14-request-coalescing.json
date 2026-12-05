@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-12-05T12:44:28.823Z",
+  "sourceSha": "fe53c158479a8472c754dfb70647cc601d8fa760",
+  "appBaseUrl": "http://127.0.0.1:3000",
+  "mockBaseUrl": "http://127.0.0.1:4010",
+  "mockResponseDelayMs": 120,
+  "runtime": {
+    "node": "v22.20.0"
+  },
+  "method": {
+    "route": "/explore?keyword=…",
+    "cacheIsolation": "Each concurrency condition uses a new unique keyword. The sequential Data Cache condition uses its own unique keyword and runs before concurrency tests.",
+    "attribution": "Sequential same-key reuse measures Next.js Data Cache. Concurrent cold misses use different unique keys per condition and measure upstream calls while the process-local request is in flight.",
+    "policy": "The Explore search endpoint uses the existing 600-second revalidate policy. Distinct revalidate values are verified separately in requestTourApi unit tests."
+  },
+  "sequentialCache": {
+    "keyword": "p14-cache-1796474667499-t6lk35",
+    "firstRequest": {
+      "status": 200,
+      "keyword": "p14-cache-1796474667499-t6lk35"
+    },
+    "secondRequest": {
+      "status": 200,
+      "keyword": "p14-cache-1796474667499-t6lk35"
+    },
+    "upstreamSearchCalls": 1
+  },
+  "concurrentSameKey": [
+    {
+      "keyword": "p14-same-2-1796474667499-t6lk35",
+      "callerCount": 2,
+      "responses": [
+        {
+          "status": 200,
+          "keyword": "p14-same-2-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-2-1796474667499-t6lk35"
+        }
+      ],
+      "elapsedMs": 184,
+      "upstreamSearchCalls": 1
+    },
+    {
+      "keyword": "p14-same-5-1796474667499-t6lk35",
+      "callerCount": 5,
+      "responses": [
+        {
+          "status": 200,
+          "keyword": "p14-same-5-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-5-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-5-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-5-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-5-1796474667499-t6lk35"
+        }
+      ],
+      "elapsedMs": 205,
+      "upstreamSearchCalls": 1
+    },
+    {
+      "keyword": "p14-same-10-1796474667499-t6lk35",
+      "callerCount": 10,
+      "responses": [
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        },
+        {
+          "status": 200,
+          "keyword": "p14-same-10-1796474667499-t6lk35"
+        }
+      ],
+      "elapsedMs": 229,
+      "upstreamSearchCalls": 1
+    }
+  ],
+  "distinctKeys": {
+    "keywords": [
+      "p14-distinct-a-1796474667499-t6lk35",
+      "p14-distinct-b-1796474667499-t6lk35"
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "keyword": "p14-distinct-a-1796474667499-t6lk35"
+      },
+      {
+        "status": 200,
+        "keyword": "p14-distinct-b-1796474667499-t6lk35"
+      }
+    ],
+    "elapsedMs": 174,
+    "upstreamSearchCallsByKeyword": [1, 1]
+  },
+  "assertions": {
+    "sequentialCacheReused": true,
+    "allConcurrentSameKeyResponsesSuccessful": true,
+    "concurrentSameKeyUsedOneUpstreamCall": true,
+    "distinctKeysMadeOneCallEach": true
+  }
+}

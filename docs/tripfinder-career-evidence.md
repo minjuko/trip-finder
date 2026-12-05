@@ -211,3 +211,7 @@ AI는 기존 코드·Git 이력·측정 자료 분석, 수정 대안 검토, 회
 - React Profiler 결과, 실제 사용자 INP, CrUX, Vercel production Lighthouse, 실기기 접근성 검증은 이번 작업에서 확보하지 않았다.
 - 실제 Java/Spring Boot 개발 경험은 별도 프로젝트의 근거로만 설명한다. TripFinder의 API 구현은 TypeScript/Next.js다.
 - 공개 데모는 계정별 여행 목록을 비활성화한다. PostgreSQL 성과는 전용 test DB와 CI 결과에 한정한다.
+
+## Prompt 14 증거 상태 (2026-12-05)
+
+동시 공개 TourAPI 요청 합치기는 로컬 production build와 지연 mock 기반에서 2·5·10 callers가 각각 upstream 1회로 관측된 기술 검증이다. 이 구현은 단일 Node 프로세스의 in-flight Map 범위이며 사용자 인증 데이터에는 적용하지 않는다. 운영 요청 절감률이나 이력서 정량 성과로 기재하지 않는다. 재현 원본과 한계는 `performance/results/prompt14-request-coalescing.json`, `docs/prompt13-performance-analysis-2026-12.md`에 있다. Windows format 경고는 같은 HEAD fresh checkout의 줄바꿈 재현으로 설명되며 소스 대량 수정 근거가 아니다.
