@@ -26,6 +26,25 @@ const DEFAULT_TIMEOUT_MS = 10_000;
 
 const inFlightCacheableRequests = new Map<string, Promise<Response>>();
 
+interface TourApiHttpErrorBody {
+  OpenAPI_ServiceResponse?: {
+    cmmMsgHeader?: {
+      returnReasonCode?: string | number;
+    };
+  };
+}
+
+const readTourApiErrorCode = (responseBody: string): string | undefined => {
+  try {
+    const parsed = JSON.parse(responseBody) as TourApiHttpErrorBody;
+    const code = parsed.OpenAPI_ServiceResponse?.cmmMsgHeader?.returnReasonCode;
+
+    return code === undefined ? undefined : String(code);
+  } catch {
+    return undefined;
+  }
+};
+
 interface TourApiRequestOptions {
   params?: Record<string, string | number>;
   signal?: AbortSignal;
@@ -122,6 +141,7 @@ export const requestTourApi = async (
 
   if (!response.ok) {
     const responseBody = (await response.text()).trim().slice(0, 300);
+    const resultCode = readTourApiErrorCode(responseBody);
 
     const errorType =
       response.status === 401 || response.status === 403
@@ -138,6 +158,7 @@ export const requestTourApi = async (
       ]
         .filter(Boolean)
         .join(". "),
+      resultCode,
     );
   }
 
