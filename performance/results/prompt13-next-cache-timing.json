@@ -1,0 +1,53 @@
+﻿{
+  "version": "ttl-v2",
+  "counts": {
+    "ldongCode2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026pageNo=1\u0026numOfRows=100": 1,
+    "lclsSystmCode2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026pageNo=1\u0026numOfRows=100": 1,
+    "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=ttl-probe\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 1,
+    "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=concurrent2\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 3
+  },
+  "requests": [
+    {
+      "at": "2026-12-05T11:16:47.985Z",
+      "endpoint": "ldongCode2",
+      "keyword": "(no-keyword)",
+      "count": 1,
+      "version": "ttl-v1"
+    },
+    {
+      "at": "2026-12-05T11:16:47.986Z",
+      "endpoint": "lclsSystmCode2",
+      "keyword": "(no-keyword)",
+      "count": 1,
+      "version": "ttl-v1"
+    },
+    {
+      "at": "2026-12-05T11:16:48.213Z",
+      "endpoint": "searchKeyword2",
+      "keyword": "ttl-probe",
+      "count": 1,
+      "version": "ttl-v1"
+    },
+    {
+      "at": "2026-12-05T11:16:58.373Z",
+      "endpoint": "searchKeyword2",
+      "keyword": "concurrent2",
+      "count": 1,
+      "version": "ttl-v2"
+    },
+    {
+      "at": "2026-12-05T11:16:58.374Z",
+      "endpoint": "searchKeyword2",
+      "keyword": "concurrent2",
+      "count": 2,
+      "version": "ttl-v2"
+    },
+    {
+      "at": "2026-12-05T11:16:58.375Z",
+      "endpoint": "searchKeyword2",
+      "keyword": "concurrent2",
+      "count": 3,
+      "version": "ttl-v2"
+    }
+  ]
+}

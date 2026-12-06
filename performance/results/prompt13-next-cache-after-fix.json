@@ -1,0 +1,38 @@
+﻿{
+  "version": "ttl-v2",
+  "counts": {
+    "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=dedupe-fixed\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 1,
+    "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=dedupe-other\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 1,
+    "searchKeyword2?serviceKey=prompt13-local-mock\u0026MobileOS=ETC\u0026MobileApp=TripFinder\u0026_type=json\u0026keyword=fail-once\u0026pageNo=1\u0026numOfRows=12\u0026arrange=A": 2
+  },
+  "requests": [
+    {
+      "at": "2026-12-05T11:27:57.743Z",
+      "endpoint": "searchKeyword2",
+      "keyword": "dedupe-fixed",
+      "count": 1,
+      "version": "ttl-v2"
+    },
+    {
+      "at": "2026-12-05T11:28:12.857Z",
+      "endpoint": "searchKeyword2",
+      "keyword": "dedupe-other",
+      "count": 1,
+      "version": "ttl-v2"
+    },
+    {
+      "at": "2026-12-05T11:28:12.935Z",
+      "endpoint": "searchKeyword2",
+      "keyword": "fail-once",
+      "count": 1,
+      "version": "ttl-v2"
+    },
+    {
+      "at": "2026-12-05T11:28:13.001Z",
+      "endpoint": "searchKeyword2",
+      "keyword": "fail-once",
+      "count": 2,
+      "version": "ttl-v2"
+    }
+  ]
+}

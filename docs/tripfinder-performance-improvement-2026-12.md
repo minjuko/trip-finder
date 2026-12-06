@@ -38,6 +38,7 @@
 - `3844409`를 `%TEMP%`의 독립 worktree에 체크아웃하고 별도 `npm ci` 후 Node `22.20.0`, npm `10.9.3` 환경에서 Next.js `16.3.5` production build를 성공시켰다. 테스트 API 키는 사용하지 않았다.
 - 이미지 우선순위 후보 `f7f942602d0cc6f65a0325f523e9ebd2ee42cc8c`의 부모는 `144694c6d3544d17194ebe04818bbe483271f405`다. diff에는 `fetchPriority="high"` 및 응답 이미지 레이아웃용 메타데이터가 추가돼 있다. 해당 과거 tree에는 현재 사용 중인 `performance/tf08` 및 TourAPI fixture가 없어 공통 데이터로 양쪽을 측정하지 못했다. 별도 과거 worktree·독립 의존성·동등 fixture 연결을 완성하지 못했으므로 역사적 전후 수치는 이번 작업에서 확보하지 못했고 개선 효과를 주장하지 않는다.
 - `7eb816c4df1c`의 diff도 사전·사후를 확인했으나, 우선순위가 더 높은 후보(f7f9426)조차 공통 fixture 기반 비교를 성립시키지 못해 해당 후보의 측정은 보류했다. 지도 후보 `3844409`/`3a8c7ca`는 기존에 기록된 지연 로딩 결과가 있으므로 반복하지 않았다.
+- 초기 MVP 후보 `f8867e8`는 현재 `main`의 조상이며 `/`, `/explore`, `/places/[contentId]`, `/bookmarks` 경로를 공유한다. 그러나 후보에는 현재 `TOUR_API_E2E_FIXTURES`/`TOUR_API_PERF_FIXTURES` 구현이 없어 현재 production fixture를 그대로 연결할 수 없고, baseline package는 Next.js `16.3.5`이며 현재는 `16.4.5`다. 초기 커밋에 동일한 데이터 원본과 API key 없는 고정 fixture를 붙이지 못했으므로 이 시점에는 Lighthouse/전송량 수치를 비교하지 않는다. `f8867e8`의 push workflow run도 GitHub Actions 조회에서 확인되지 않았다. 전체 화면 지표 차이를 앱 성능 개선량으로 해석하지 않는다.
 
 ## 현재 production fixture 기준선
 
@@ -155,3 +156,46 @@ Lighthouse는 버전 `13.5.0`을 고정하고 `performance/results/lighthouse-20
 이번 검색 input 수정은 브라우저 탐색 상태 결함을 실제로 재현하고 테스트로 방지한 사례다. “성능 개선” 대신 “URL 상태와 controlled input의 동기화 및 뒤로·앞으로 가기 회귀 검증”으로 설명한다.
 
 계정별 목록과 PostgreSQL은 코드·통합 테스트·CI 실행이 근거다. 실제 공개 서비스에서 로그인과 계정별 기능이 켜져 있다고 표현하지 않는다.
+
+## Prompt 11 심화 분석 (2026-12-04)
+
+### 기존 상태 정정
+
+- PR #25는 단순 종료가 아니라 2026-12-03 `46af2994d6cdf426e736eef745531c37bba49d3d` merge commit으로 `main`에 반영됐다. 검색 URL/history 결함 수정, E2E·Lighthouse 기준선·문서, Zod/Vite 취약 경로 정리가 함께 포함됐다. GitHub PR 상태는 `merged=true`이며 merge commit은 현재 `main`의 조상이다.
+- `f8867e8` MVP의 push 시점 CI 성공 run은 GitHub Actions 조회에서 확인하지 못했다. 이번 bundle 분석은 TripFinder `main` HEAD `6fb62d5835f53c59248fff7586c6e2221b2e0ea4`에서 별도로 수행했다.
+
+### Route bundle 및 경계
+
+현재 Next.js 16.4.5의 `next experimental-analyze`를 사용했다. 현재 Next CLI와 [package bundling guide](https://nextjs.org/docs/app/guides/package-bundling)에 문서화된 Turbopack analyzer 흐름이다. route client graph는 `/` 669,245B (gzip 254,910B), `/explore` 975,997B (357,319B), `/places/[contentId]` 802,892B (302,706B), `/bookmarks` 792,195B (297,718B)로 기록됐다. 이는 route 단위 analyzer 그래프 크기이며 Lighthouse에서 관찰한 브라우저 전송 JavaScript와 직접 비교할 수 없다. raw analyzer graph와 요약은 [`performance/results/bundle-analysis/`](../performance/results/bundle-analysis/)에 저장했다.
+
+홈·탐색·상세의 page 파일은 Server Component다. 탐색 페이지의 필터·검색 컨트롤은 별도 client component이고, 지도는 `ExploreMapLoader`의 동적 import 뒤에 `ExploreMap` 및 Leaflet이 있어 기본 grid 경로에서 지도를 미리 받지 않는다. 상세와 북마크도 server route shell과 필요한 client UI가 분리돼 있다. 현재 경계에서 새로 불필요하게 클라이언트에 포함되는 대형 의존성을 확인하지 못해 코드를 수정하지 않았다. analyzer의 큰 client 그래프 수치만으로 삭제 가능한 모듈이나 성능 향상을 주장하지 않는다.
+
+### LCP trace 및 waterfall
+
+기존 Lighthouse 원본 20개를 재사용했다. Explore의 LCP 후보는 첫 번째 카드 이미지이고 상세는 대표 이미지다. 두 이미지 모두 HTML에서 발견 가능하고 `loading="eager"`, 높은 fetch priority가 적용돼 있어 이미지 우선순위 결함은 재현되지 않았다. Explore 1회 trace의 LCP breakdown은 TTFB 219ms, 이미지 요청 지연 15ms, 다운로드 73ms, element render delay 485ms였다. 이 단일 trace의 수치이며 중앙값이 아니다. 기존 5회 median LCP는 탐색 3,204ms, 상세 3,226ms다.
+
+Explore waterfall에는 CSS render-blocking 진단(약 160ms 절감 추정)과 650ms 전후의 script evaluation이 있으나, 외부 Paperlogy 폰트는 HTTPS 차단으로 전송 크기가 0으로 기록돼 실제 폰트 영향을 관찰하지 못했다. Lighthouse 미사용 JS 진단도 추정치다. route 분할/critical CSS/폰트 self-hosting의 유효성과 라이선스를 검증할 동일 조건의 전후 실험이 없어 제품 코드를 바꾸지 않았다. 서버 대기나 이미지 다운로드보다 element render delay와 CSS/JS 처리 후보를 추적할 다음 근거로 기록한다.
+
+### TourAPI 캐시 및 fixture 제한
+
+`requestTourApi`는 endpoint wrapper가 고른 `next.revalidate`를 fetch에 전달한다. 코드·분류 24시간, 검색/목록 10분, detail common/intro/info/image 1시간이다. 다만 `TOUR_API_E2E_FIXTURES=true` 경로는 fetch 및 Next Data Cache를 호출하지 않고 fixture 객체를 바로 반환한다. 따라서 현재 fixture 모드로 반복 검색·상세 재방문·동시 요청의 실제 cache hit, 중복 fetch, TTL 만료 및 stale 갱신을 입증할 수 없다. live TourAPI를 쓰지 않았으며, 현 단계에서 TTL 정책을 “동작 검증됨”으로 표현하지 않는다. 이를 위해서는 로컬 HTTP fixture origin과 별도 테스트 설정을 연결한 production server harness가 필요하다. 따라서 캐시 동작에 관한 신규 성능 수치나 제품 변경은 없다.
+
+### Google OAuth 및 계정별 목록 상태
+
+Better Auth의 PostgreSQL adapter, session/user ownership 경계, account-scoped list CRUD 및 item 저장/삭제 경로는 코드와 PostgreSQL 검증 스크립트에 있다. Auth runtime은 `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` 설정을 요구하고 production에서 HTTPS origin을 강제한다. 현재 auth config에는 Google `socialProviders`가 등록되어 있지 않으며, 공개 데모 UI도 계정별 목록과 Google 로그인은 비활성임을 알린다. 따라서 구현된 것은 local/CI 검증 가능한 서버 기능이며 실제 Google 로그인·공개 사용자용 account list 기능이 아니다. 남은 일은 Google OAuth client/callback과 production secret 설정, 실제 deploy 환경의 migration 및 end-to-end sign-in 검증, 공개 데모에서 기능을 켤 제품/운영 결정을 별도 작업으로 하는 것이다. 이번 prompt에서는 OAuth 인증정보, production DB, 배포를 사용하지 않았다.
+
+### MVP 공통 기능 측정 시도 및 제한
+
+`f8867e8`와 현재 코드의 Explore route 및 query parsing 경계를 비교했다. 양쪽 dependency/runtime과 API 호출 경로가 달라 전체 페이지 시간을 역사적 개선량으로 비교하지 않았다. 초기 MVP에 현재 `TOUR_API_E2E_FIXTURES`와 같은 고정 응답 adapter가 없어, 동일 response data를 API 경계에서 주입하는 안전한 route 실험은 이번 작업에서도 성립시키지 못했다. 새 baseline 수치는 작성하지 않았다. 공통 기능 비교는 동일 query normalization unit contract 수준으로 좁혀야 하며, 별도 adapter가 실제 코드 흐름을 변경하지 않는지 검증한 뒤 수행해야 한다.
+
+### 이번 분석 판정
+
+| 항목 | 결과 | 상태 |
+| --- | --- | --- |
+| Route analyzer | 4개 화면의 client graph와 Explore import graph 저장 | 분석 완료, 코드 변경 없음 |
+| LCP | eager/high-priority 이미지 확인; CSS/JS 및 폰트 영향은 trace 한계 안에서 분류 | 병목 후보만 확인, 전후 개선 측정 없음 |
+| TourAPI cache | endpoint별 TTL 설정 확인; E2E fixture가 cache를 우회함 | cache hit/expiry 실측 미완료 |
+| MVP 공통 비교 | route/query 경계 검토; 동등 API fixture harness 미구축 | 성능 수치 보류 |
+| React Profiler | 이번 TripFinder 화면의 component commit duration 수집 안 됨 | 미측정 |
+
+React Profiler의 TripFinder 계측, fixture 기반 Data Cache TTL 만료·갱신 실험, MVP 공통 query harness는 남은 작업이다. 이미지 preload·기존 지도 dynamic import와 같은 이미 구현된 변경은 반복 수정하지 않는다.

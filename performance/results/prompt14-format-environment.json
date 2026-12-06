@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-05",
+  "head": "fe53c158479a8472c754dfb70647cc601d8fa760",
+  "platform": "Windows",
+  "node": "22.20.0",
+  "npm": "10.9.3",
+  "prettier": "3.9.8",
+  "prettierRangeInPackageJson": "^3.9.8",
+  "formatCommand": "npm run format:check",
+  "formatCommandWindowsWithConsistentLineEndingHandling": "npm run format:check -- --end-of-line auto",
+  "prettierConfig": {
+    "semi": true,
+    "singleQuote": false,
+    "trailingComma": "all",
+    "endOfLine": "unspecified"
+  },
+  "prettierIgnore": [".next", "node_modules", "coverage", "playwright-report"],
+  "git": {
+    "core.autocrlf": "true",
+    ".gitattributes": "absent",
+    "indexLineEndings": "LF"
+  },
+  "workingTree": {
+    "plainFormatCheckWarnings": 51,
+    "endOfLineAutoCheck": "passed",
+    "lineEndingInventory": { "CRLF": 112, "LF": 127 }
+  },
+  "freshHeadCheckout": {
+    "sameCommit": "fe53c158479a8472c754dfb70647cc601d8fa760",
+    "plainFormatCheckWarnings": 170,
+    "endOfLineAutoCheck": "passed",
+    "lineEndingInventory": { "CRLF": 239, "LF": 0 }
+  },
+  "remoteCi": {
+    "runner": "Ubuntu",
+    "command": "npm run format:check",
+    "run": 125,
+    "sha": "fe53c158479a8472c754dfb70647cc601d8fa760",
+    "result": "passed"
+  },
+  "conclusion": "The same Prettier 3.9.8 package, lockfile, config, ignore scope, command, and source commit produce different plain-check counts after Windows checkout materializes CRLF. Both Windows trees pass with endOfLine auto; no mass reformat, ignore expansion, or check disablement was made."
+}
