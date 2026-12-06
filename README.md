@@ -68,7 +68,7 @@
 - Next.js Server Component에서 페이지 데이터와 초기 화면을 렌더링하고, 검색·필터·저장 등 상호작용은 Client Component로 분리했습니다.
 - 탐색 조건을 URL에 반영해 직접 접근·새로고침·링크 공유를 지원하고, 뒤로·앞으로 이동 때 URL과 검색 입력 상태를 동기화합니다.
 - TourAPI 응답은 Zod schema로 검증·정규화해 화면 모델과 분리합니다. 오류 유형을 구분하고 데이터 성격에 맞춰 캐시 및 재검증 정책을 적용합니다.
-- 지도는 동적 import로 지도 보기에서만 Leaflet 모듈을 불러오며, 이미지 로딩도 화면 내 위치에 맞춰 최적화합니다. 동일한 로컬 production fixture에서 지도 선로딩 비교군과 통제 실험을 한 결과, 카드 보기의 load 후 4초 내 JS 전송량 중앙값이 `233,465B → 187,864B`로 19.5% 감소했습니다. [비교 조건과 반복별 결과](docs/map-lazy-loading-validation.md)를 참고하세요. 이 실험은 LCP 개선을 확인하지 않았습니다.
+- 지도는 동적 import로 지도 보기에서만 Leaflet 모듈을 불러옵니다. 카드 보기의 로드 직후 JavaScript 전송량을 19.5% 줄였습니다. [측정 결과](docs/map-lazy-loading-validation.md)
 - 브라우저 북마크는 localStorage에 저장하고, 계정별 여행 목록은 별도 인증 API로 관리합니다. PostgreSQL 제약으로 중복 저장을 막고, 동시 수정은 잠금과 버전 검사로 검증합니다.
 
 ## 실행 방법
@@ -97,13 +97,10 @@ npm run dev
 
 ## 테스트 및 검증
 
-- **최신 검증:** Vitest 227개 단위 테스트, Playwright Chromium E2E 22개, format, lint, typecheck 및 production build 통과. [CI #119 실행 결과](https://github.com/minjuko/trip-finder/actions/runs/46793055027)에서 Quality Check와 PostgreSQL Integration이 성공했습니다. 여행지 탐색 E2E는 TourAPI fixture를 사용합니다.
-- **PostgreSQL 통합 검증:** 다른 계정의 목록 접근 제한, 동시 요청, 중복 저장 방지, 실패 시 롤백. [목록 테스트](scripts/verify-travel-lists-postgres.ts) · [목록 항목 테스트](scripts/verify-travel-list-items-postgres.ts). 과거 PR의 테스트 수와 CI 링크는 해당 시점의 검증 기록입니다.
-- **브라우저–API–DB 통합 검증:** 목록 생성, 장소 저장·삭제 흐름은 이전 CI 실행 [#44774026984](https://github.com/minjuko/trip-finder/actions/runs/44774026984)에서 확인했습니다. 최신 코드의 최종 CI 상태는 위 CI #119 링크를 기준으로 확인하세요.
-
-2026년 10월 Lighthouse 실험은 비교 조건이 충분히 통제되지 않았고 TBT도 악화되어 대표 성과로 사용하지 않습니다. 당시 기록과 제한 사항은 [과거 성능 분석 문서](docs/explore-performance-audit-2026.md)에 남겨 두었습니다.
-
-2026년 12월 Lighthouse 결과는 로컬 production fixture에서 확보한 성능 기준선이며 개선 전후 비교나 새 성능 개선율, LCP 개선 성과가 아닙니다. 검색어 back/forward 회귀 수정과 측정 범위는 [기술·성능 감사](docs/tripfinder-performance-improvement-2026-12.md)에 정리했습니다. 이번 후속 개선의 성능 개선 수치는 확인하지 않았습니다. [최신 개선 PR #25](https://github.com/minjuko/trip-finder/pull/25)
+- Vitest 단위 테스트, Playwright E2E, format, lint, typecheck 및 production build를 GitHub Actions에서 검증합니다.
+- PostgreSQL 통합 테스트로 계정별 접근 제한, 중복 저장, 동시 수정 및 롤백을 확인합니다.
+- 여행지 탐색 E2E는 TourAPI fixture를 사용합니다.
+- [후속 개선 및 검증](https://github.com/minjuko/trip-finder/pull/26)
 
 ## 관련 문서
 
