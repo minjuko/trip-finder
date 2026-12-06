@@ -10,6 +10,7 @@ import { TourDetailGallery } from "@/components/tour/TourDetailGallery";
 import { TourDetailInformation } from "@/components/tour/TourDetailInformation";
 import { TourDetailOverview } from "@/components/tour/TourDetailOverview";
 import { TourDetailRepeatingInformation } from "@/components/tour/TourDetailRepeatingInformation";
+import { getTourDetailCommon } from "@/lib/tour-api/detail-common";
 import { getTourDetail } from "@/lib/tour-api/tour-detail";
 import { Icon } from "@/components/ui/Icon";
 import { CATEGORY_LABELS, REGION_LABELS } from "@/constants/tour-labels";
@@ -27,7 +28,9 @@ export const generateMetadata = async ({
   const { contentId } = await params;
 
   // 상세 데이터 기반 동적 metadata 생성
-  const detail = await getTourDetail(contentId);
+  // Metadata only needs the common record. Avoid fetching optional detail
+  // endpoints a second time before the page render.
+  const detail = await getTourDetailCommon(contentId);
 
   if (!detail) {
     return {

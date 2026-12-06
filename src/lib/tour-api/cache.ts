@@ -6,14 +6,14 @@ export const TOUR_API_CACHE = {
     revalidate: 60 * 60 * 24,
   },
 
-  // 관광 콘텐츠 목록/검색 결과는 코드 데이터보다 짧게 유지
+  // 목록/검색 결과는 하루 요청 한도 내에서 재사용할 수 있도록 1시간 캐시
   CONTENT_LIST: {
-    revalidate: 60 * 10,
+    revalidate: 60 * 60,
   },
 
-  // 변경: 개별 관광 콘텐츠 상세정보는 1시간 재검증
+  // 관광지 상세 응답은 일일 요청 한도 내에서 재사용할 수 있도록 24시간 캐시
   CONTENT_DETAIL: {
-    revalidate: 60 * 60,
+    revalidate: 60 * 60 * 24,
   },
 } as const;
 

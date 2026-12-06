@@ -172,6 +172,37 @@ describe("requestTourApi in-flight requests", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("preserves the TourAPI daily quota error code from an HTTP 429 body", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              OpenAPI_ServiceResponse: {
+                cmmMsgHeader: {
+                  errMsg: "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+                  returnAuthMsg: "일일 서비스 요청제한 횟수 초과 에러",
+                  returnReasonCode: "22",
+                },
+              },
+            }),
+            { status: 429, headers: { "content-type": "application/json" } },
+          ),
+      ),
+    );
+
+    await expect(
+      requestTourApi("detailCommon2", {
+        params: { contentId: "126204" },
+        cacheOptions: { revalidate: 86_400 },
+      }),
+    ).rejects.toMatchObject({
+      type: "RATE_LIMITED",
+      resultCode: "22",
+    });
+  });
+
   it("removes a timed-out in-flight entry so a later request can recover", async () => {
     const timeout = new DOMException("timed out", "TimeoutError");
     const fetchMock = vi
