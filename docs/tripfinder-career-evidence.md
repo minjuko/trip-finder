@@ -6,7 +6,7 @@
 
 TripFinder는 한국관광공사 TourAPI를 사용해 국내 여행지를 검색하고, 상세 정보를 확인하고, 관심 장소를 저장하는 개인 프로젝트다. Next.js App Router 기반으로 검색·상세·북마크 UI부터 서버 API, 인증, PostgreSQL 모델과 테스트까지 구현했다. 브라우저 localStorage 북마크와 계정별 PostgreSQL 여행 목록은 서로 다른 기능이다.
 
-- 기간: 2026.08–2026.11
+- 기간: 2026.08–2026.12 (개발·개선 통산; 초기 구현 종료 시점은 별도로 확정하지 않음)
 - 역할: 개인 개발, 설계 및 전체 구현
 - 서비스: [TripFinder 데모](https://trip-finder-mauve.vercel.app/)
 - 코드: [GitHub 저장소](https://github.com/minjuko/trip-finder)
